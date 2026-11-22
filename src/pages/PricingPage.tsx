@@ -28,8 +28,8 @@ export const PricingPage: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="Transparent Pricing & Starter Packages (INR)"
-        description="Clear, upfront pricing packages for Indian local business websites, starting from ₹15,999. No hidden charges or surprise invoices."
+        title="Transparent Pricing & Packages (INR)"
+        description="Clear, upfront pricing packages for Indian local business websites, lead generation systems, and AI business automation. No hidden charges or surprise invoices."
         keywords={[
           "affordable business website development India",
           "website pricing Bangalore",
@@ -72,9 +72,9 @@ export const PricingPage: React.FC = () => {
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
                     <th className="py-4 px-3">Feature / Capability</th>
-                    <th className="py-4 px-3 text-center">Starter Website (₹15,999+)</th>
-                    <th className="py-4 px-3 text-center text-brand-400 font-bold">Business Growth (₹20,999+)</th>
-                    <th className="py-4 px-3 text-center text-accent-400 font-bold">Growth Automation (₹34,999+)</th>
+                    <th className="py-4 px-3 text-center">Business Website (₹49,999+)</th>
+                    <th className="py-4 px-3 text-center text-brand-400 font-bold">Lead Generation (₹44,999+)</th>
+                    <th className="py-4 px-3 text-center text-accent-400 font-bold">AI &amp; Automation (₹70,099+)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60 text-slate-300">

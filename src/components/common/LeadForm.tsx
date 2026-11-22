@@ -11,10 +11,10 @@ interface LeadFormProps {
 }
 
 const BUDGET_OPTIONS = [
-  "Under ₹10,000",
-  "₹10,000–₹20,000",
-  "₹20,000–₹35,000",
-  "₹35,000+",
+  "₹44,999 (Lead Gen)",
+  "₹49,999 (Business Web)",
+  "₹70,099+ (AI Automation)",
+  "Custom Scope",
   "Need Guidance"
 ];
 
