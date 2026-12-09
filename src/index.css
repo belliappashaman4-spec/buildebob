@@ -83,3 +83,81 @@
 .animate-soft-pulse {
   animation: softPulse 2.4s ease-in-out infinite;
 }
+
+/* Christmas Theme Animations */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(24px, 50vh, 0) rotate(180deg);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-16px, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleLight {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-snowfall {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-twinkle {
+  animation: twinkleLight 2.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 48s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall,
+  .animate-twinkle,
+  .animate-spin-slow,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { siteConfig, ServiceItem } from '../../config/site';
 import { useLeadModal } from '../../context/LeadModalContext';
+import { HollyIcon, SnowflakeMotif } from '../common/ChristmasDecor';
 
 export const ServicesSection: React.FC = () => {
   const { openDemoModal } = useLeadModal();
@@ -30,15 +31,22 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section id="services" className="py-24 bg-[#090D16] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-24 bg-[#090D16] relative overflow-hidden">
+      <div className="absolute -top-32 -right-32 w-96 h-96 text-sky-200/10 pointer-events-none">
+        <SnowflakeMotif className="w-full h-full animate-spin-slow" />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400 bg-brand-500/10 border border-brand-500/20 px-3 py-1 rounded-full">
-              Full-Suite Growth Capabilities
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1.5 rounded-full">
+              <HollyIcon className="w-4 h-4 -mt-0.5" />
+              <span>Full-Suite Growth Capabilities</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-3 mb-4">
-              Modern Web & Automation Services Built to Scale.
+              Modern Web &amp; Automation Services{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                Built to Scale.
+              </span>
             </h2>
             <p className="text-slate-400 text-base leading-relaxed">
               From fast, mobile-friendly business websites to direct WhatsApp lead capture and automated routing, we provide everything needed to win more customers.

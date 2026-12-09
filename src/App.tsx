@@ -5,6 +5,7 @@ import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { WhatsAppFloating } from './components/common/WhatsAppFloating';
 import { LeadModal } from './components/common/LeadModal';
+import { ChristmasSnowfall } from './components/common/ChristmasDecor';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -65,7 +66,8 @@ export const App: React.FC = () => {
     <LeadModalProvider>
       <ScrollToTop />
       
-      {/* Hide standard navbar & footer on dedicated demo simulator page */}
+      {/* Hide standard navbar, footer & snowfall on dedicated demo simulator page */}
+      {!isDemoPreview && <ChristmasSnowfall />}
       {!isDemoPreview && <Navbar />}
 
       <Routes>

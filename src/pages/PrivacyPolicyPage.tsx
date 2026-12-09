@@ -2,6 +2,7 @@ import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { siteConfig } from '../config/site';
 import { ShieldCheck, Lock, Mail, MapPin } from 'lucide-react';
+import { HollyIcon, ChristmasPageBackdrop } from '../components/common/ChristmasDecor';
 
 export const PrivacyPolicyPage: React.FC = () => {
   return (
@@ -11,11 +12,14 @@ export const PrivacyPolicyPage: React.FC = () => {
         description="BuilderBob's Privacy Policy explaining how we collect, handle, and protect your business contact information and project requirements."
       />
 
-      <div className="pt-32 pb-24 bg-grid-pattern">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pt-40 pb-24 bg-grid-pattern relative overflow-hidden">
+        <ChristmasPageBackdrop />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400 bg-brand-500/10 border border-brand-500/20 px-3 py-1 rounded-full">
-              Legal & Compliance
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 rounded-full">
+              <HollyIcon className="w-3.5 h-3.5 -mt-0.5" />
+              <span>Legal &amp; Compliance</span>
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-white mt-3 mb-2">
               Privacy Policy

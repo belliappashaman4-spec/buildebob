@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { useLeadModal } from '../../context/LeadModalContext';
 import { siteConfig } from '../../config/site';
 import { BrandLogo } from './BrandLogo';
+import { ChristmasFairyLights, ChristmasTreeIcon, HollyIcon } from './ChristmasDecor';
 
 export const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -43,10 +44,24 @@ export const Navbar: React.FC = () => {
     <header 
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800 shadow-xl' 
-          : 'bg-transparent border-b border-white/5'
+          ? 'bg-[#090D16]/95 backdrop-blur-md border-b border-emerald-500/25 shadow-xl shadow-red-950/20' 
+          : 'bg-[#090D16]/75 backdrop-blur-md border-b border-white/10'
       }`}
     >
+      {/* Festive Christmas Top Ribbon */}
+      <div className="bg-gradient-to-r from-red-950 via-red-800 to-emerald-950 border-b border-amber-300/25 px-4 py-1.5 text-center">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium text-red-50">
+          <HollyIcon className="w-4 h-4 -mt-0.5 hidden sm:inline-block" />
+          <span>
+            <strong className="text-amber-200 font-bold">Merry Christmas &amp; Happy Holidays!</strong>{' '}
+            <span className="hidden md:inline text-red-100/90">
+              Wishing you &amp; your business a joyful festive season from the BuilderBob team.
+            </span>
+          </span>
+          <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo with Official Uploaded Artwork */}
         <Link to="/" className="flex items-center group focus:outline-none">
@@ -63,7 +78,7 @@ export const Navbar: React.FC = () => {
                 to={link.path}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   active 
-                    ? 'text-white bg-slate-800/80 font-semibold' 
+                    ? 'text-white bg-red-600/20 border border-red-500/30 font-semibold' 
                     : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
                 }`}
               >
@@ -77,9 +92,9 @@ export const Navbar: React.FC = () => {
         <div className="hidden lg:flex items-center gap-4">
           <button
             onClick={() => openDemoModal()}
-            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 shadow-md shadow-brand-600/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 shadow-md shadow-red-600/25 border border-amber-300/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-            <Sparkles className="w-4 h-4 text-brand-200" />
+            <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
             <span>Get Your Free Demo</span>
             <ArrowRight className="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" />
           </button>
@@ -89,7 +104,7 @@ export const Navbar: React.FC = () => {
         <div className="flex lg:hidden items-center gap-3">
           <button
             onClick={() => openDemoModal()}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-red-600 to-emerald-600 hover:from-red-500 hover:to-emerald-500"
           >
             Free Demo
           </button>
@@ -104,9 +119,12 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
+      {/* Hanging Christmas Fairy Lights */}
+      <ChristmasFairyLights />
+
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-20 bg-[#090D16]/98 border-b border-slate-800 backdrop-blur-xl shadow-2xl p-6 transition-all animate-fadeIn">
+        <div className="lg:hidden fixed inset-x-0 top-[116px] bg-[#090D16]/98 border-b border-emerald-500/25 backdrop-blur-xl shadow-2xl p-6 transition-all animate-fadeIn">
           <nav className="flex flex-col gap-2">
             {navLinks.map(link => {
               const active = isActive(link.path);
@@ -117,7 +135,7 @@ export const Navbar: React.FC = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                     active
-                      ? 'bg-brand-600/20 text-brand-400 border border-brand-500/30'
+                      ? 'bg-red-600/20 text-red-200 border border-red-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                   }`}
                 >
@@ -133,13 +151,13 @@ export const Navbar: React.FC = () => {
                 setIsMobileMenuOpen(false);
                 openDemoModal();
               }}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 shadow-lg shadow-brand-600/30"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 shadow-lg shadow-red-600/30"
             >
-              <Sparkles className="w-4 h-4 text-brand-200" />
+              <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
               <span>Get Your Free Demo</span>
             </button>
-            <p className="text-center text-xs text-slate-500">
-              Bengaluru, Karnataka • {siteConfig.tagline}
+            <p className="text-center text-xs text-slate-400">
+              🎄 Merry Christmas • Bengaluru, Karnataka • {siteConfig.tagline}
             </p>
           </div>
         </div>

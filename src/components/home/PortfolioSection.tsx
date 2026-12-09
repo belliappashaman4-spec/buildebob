@@ -1,16 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Sparkles, ArrowRight, CheckCircle2, Eye } from 'lucide-react';
+import { ExternalLink, ArrowRight, CheckCircle2, Eye } from 'lucide-react';
 import { siteConfig, DemoProject } from '../../config/site';
+import { ChristmasTreeIcon, SnowflakeMotif } from '../common/ChristmasDecor';
 
 export const PortfolioSection: React.FC = () => {
   return (
-    <section id="portfolio" className="py-24 bg-[#0B1120] relative border-t border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="portfolio" className="py-24 bg-[#0B1120] relative overflow-hidden border-t border-emerald-500/20">
+      <div className="absolute -top-32 -left-32 w-96 h-96 text-sky-200/10 pointer-events-none">
+        <SnowflakeMotif className="w-full h-full animate-spin-slow" />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-200 bg-red-500/15 border border-red-400/30 px-3.5 py-1.5 rounded-full mb-3">
+              <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
               <span>Concept Demonstrations</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mb-4">

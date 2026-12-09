@@ -1,21 +1,29 @@
 import React from 'react';
 import { LeadForm } from '../common/LeadForm';
-import { ShieldCheck, Sparkles, CheckCircle, Clock } from 'lucide-react';
+import { ShieldCheck, CheckCircle, Clock } from 'lucide-react';
 import { siteConfig } from '../../config/site';
+import { HollyIcon, SnowflakeMotif } from '../common/ChristmasDecor';
 
 export const LeadSection: React.FC = () => {
   return (
-    <section id="contact-form" className="py-24 bg-[#0B1120] relative border-t border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact-form" className="py-24 bg-[#0B1120] relative overflow-hidden border-t border-emerald-500/20">
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 text-sky-200/10 pointer-events-none">
+        <SnowflakeMotif className="w-full h-full animate-spin-slow" />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Context & Guarantees */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400 bg-brand-500/10 border border-brand-500/20 px-3 py-1 rounded-full">
-              Get Started in Minutes
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1.5 rounded-full">
+              <HollyIcon className="w-4 h-4 -mt-0.5" />
+              <span>Get Started in Minutes</span>
             </span>
 
             <h2 className="text-3xl sm:text-4xl font-bold font-display text-white leading-tight">
-              Let’s Build a Website for Your Business.
+              Let&apos;s Build a Website for{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                Your Business.
+              </span>
             </h2>
 
             <p className="text-slate-300 text-base leading-relaxed">

@@ -3,13 +3,17 @@ import { Link } from 'react-router-dom';
 import { MapPin, Mail, MessageSquare, ArrowUpRight, ShieldCheck, Heart } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 import { BrandLogo } from './BrandLogo';
+import { ChristmasTreeIcon, SnowflakeMotif } from './ChristmasDecor';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+    <footer className="bg-slate-950 border-t border-emerald-500/25 text-slate-400 text-sm relative overflow-hidden">
+      <div className="absolute -bottom-32 -right-32 w-80 h-80 text-sky-200/10 pointer-events-none">
+        <SnowflakeMotif className="w-full h-full animate-spin-slow" />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-12">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
@@ -151,8 +155,11 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="border-t border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {currentYear} {siteConfig.legalName} ({siteConfig.domain}). All rights reserved.</p>
-          <p className="flex items-center gap-1 text-slate-400">
-            Engineered in Bengaluru with <Heart className="w-3 h-3 text-rose-500 fill-rose-500" /> for Indian SMBs.
+          <p className="flex items-center gap-1.5 text-emerald-200/85">
+            <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
+            <span>Merry Christmas • Engineered in Bengaluru with</span>
+            <Heart className="w-3 h-3 text-red-500 fill-red-500" />
+            <span>for Indian SMBs.</span>
           </p>
         </div>
       </div>

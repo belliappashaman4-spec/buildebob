@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
+import { ChristmasTreeIcon } from '../components/common/ChristmasDecor';
 
 export const DemoPreviewPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -101,9 +102,9 @@ export const DemoPreviewPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => openDemoModal({ service: `Custom Website like ${project.name}` })}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-semibold shadow-md transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 text-white font-semibold shadow-md shadow-red-600/20 border border-amber-300/20 transition-all"
           >
-            <Sparkles className="w-3.5 h-3.5 text-brand-200" />
+            <ChristmasTreeIcon className="w-3.5 h-3.5 -mt-0.5" />
             <span>Get a Website Like This</span>
           </button>
         </div>

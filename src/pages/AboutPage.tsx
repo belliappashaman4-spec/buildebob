@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useLeadModal } from '../context/LeadModalContext';
 import { FinalCta } from '../components/home/FinalCta';
+import { HollyIcon, ChristmasPageBackdrop } from '../components/common/ChristmasDecor';
 
 export const AboutPage: React.FC = () => {
   const { openDemoModal } = useLeadModal();
@@ -58,15 +59,21 @@ export const AboutPage: React.FC = () => {
         ]}
       />
 
-      <div className="pt-32 pb-20 bg-grid-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pt-40 pb-20 bg-grid-pattern relative overflow-hidden">
+        <ChristmasPageBackdrop />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400 bg-brand-500/10 border border-brand-500/20 px-3 py-1 rounded-full">
-              Our Story & Philosophy
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-gradient-to-r from-red-500/15 via-emerald-500/15 to-red-500/15 border border-emerald-400/35 px-4 py-1.5 rounded-full">
+              <HollyIcon className="w-4 h-4 -mt-0.5" />
+              <span>Our Story &amp; Philosophy • Merry Christmas</span>
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-white mt-4 mb-6 leading-tight">
-              We Build Digital Experiences That Help Businesses Move Forward.
+              We Build Digital Experiences That Help Businesses{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-200 to-emerald-400">
+                Move Forward.
+              </span>
             </h1>
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
               BuilderBob is an agile digital growth agency based in Bengaluru, Karnataka. We are on a mission to bring modern web standards, direct WhatsApp conversions, and AI automation to Indian SMBs.

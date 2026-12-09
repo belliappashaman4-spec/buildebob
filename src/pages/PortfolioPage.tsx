@@ -13,6 +13,7 @@ import {
   MapPin
 } from 'lucide-react';
 import { FinalCta } from '../components/home/FinalCta';
+import { ChristmasTreeIcon, ChristmasPageBackdrop } from '../components/common/ChristmasDecor';
 
 export const PortfolioPage: React.FC = () => {
   return (
@@ -30,16 +31,21 @@ export const PortfolioPage: React.FC = () => {
         ]}
       />
 
-      <div className="pt-32 pb-20 bg-grid-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pt-40 pb-20 bg-grid-pattern relative overflow-hidden">
+        <ChristmasPageBackdrop />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-200 bg-red-500/15 border border-red-400/35 px-4 py-1.5 rounded-full mb-3">
+              <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
               <span>Full Showcase</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-white mt-2 mb-6">
-              Our Work & Concept Demos
+              Our Work &amp;{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-200 to-emerald-400">
+                Concept Demos
+              </span>
             </h1>
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
               Explore interactive prototypes built to demonstrate high-converting layout architecture, WhatsApp workflows, and speed benchmarks.

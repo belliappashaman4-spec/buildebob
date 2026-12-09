@@ -17,31 +17,41 @@ import {
 } from 'lucide-react';
 import { useLeadModal } from '../../context/LeadModalContext';
 import { siteConfig } from '../../config/site';
+import { ChristmasTreeIcon, HollyIcon, SnowflakeMotif } from '../common/ChristmasDecor';
 
 export const Hero: React.FC = () => {
   const { openDemoModal } = useLeadModal();
   const [activeTab, setActiveTab] = useState<'website' | 'dashboard' | 'whatsapp'>('website');
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-grid-pattern">
-      {/* Ambient background glow highlights */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-brand-600/15 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[300px] h-[250px] bg-accent-500/10 blur-[100px] rounded-full pointer-events-none" />
+    <section className="relative pt-40 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-grid-pattern">
+      {/* Festive Winter Ambient Glows */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] bg-gradient-to-r from-red-600/15 via-emerald-500/15 to-sky-400/15 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/3 right-10 w-[340px] h-[280px] bg-emerald-500/12 blur-[110px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-[320px] h-[260px] bg-red-600/10 blur-[110px] rounded-full pointer-events-none" />
+
+      {/* Rotating Crystal Snowflake Ornaments */}
+      <div className="absolute top-24 -left-28 w-[360px] h-[360px] text-sky-200/15 pointer-events-none">
+        <SnowflakeMotif className="w-full h-full animate-spin-slow" />
+      </div>
+      <div className="absolute top-28 -right-28 w-[360px] h-[360px] text-emerald-300/15 pointer-events-none">
+        <SnowflakeMotif className="w-full h-full animate-spin-slow" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-4xl mx-auto mb-12 lg:mb-16">
-          {/* Location & Positioning Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs font-medium mb-6 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Digital Growth Partner for Bengaluru & Indian SMBs</span>
+          {/* Festive Holiday & Positioning Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-950/90 via-slate-900/95 to-emerald-950/90 border border-emerald-400/35 text-slate-100 text-xs font-medium mb-6 shadow-lg shadow-red-950/20">
+            <HollyIcon className="w-4 h-4 -mt-0.5" />
+            <span>Merry Christmas from Bengaluru&apos;s Digital Growth Partner</span>
             <span className="text-slate-500">•</span>
-            <span className="text-brand-400 font-semibold">{siteConfig.tagline}</span>
+            <span className="text-amber-300 font-semibold">{siteConfig.tagline}</span>
           </div>
 
           {/* Master Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-display tracking-tight text-white leading-[1.12] mb-6">
             Your Business Deserves <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-blue-300 to-accent-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-200 to-emerald-400">
               More Than Just a Website.
             </span>
           </h1>
@@ -55,16 +65,16 @@ export const Hero: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
             <button
               onClick={() => openDemoModal()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 shadow-xl shadow-brand-600/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 shadow-xl shadow-red-600/25 border border-amber-300/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
-              <Sparkles className="w-5 h-5 text-brand-200" />
+              <ChristmasTreeIcon className="w-5 h-5 -mt-0.5" />
               <span>Get Your Free Demo</span>
               <ArrowRight className="w-5 h-5 text-white/80" />
             </button>
 
             <Link
               to="/services"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-slate-100 bg-slate-900/80 hover:bg-emerald-950/60 border border-emerald-500/30 hover:border-emerald-400/50 transition-all"
             >
               <span>Explore Our Services</span>
             </Link>

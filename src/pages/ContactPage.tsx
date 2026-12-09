@@ -12,6 +12,7 @@ import {
   Send,
   Sparkles
 } from 'lucide-react';
+import { HollyIcon, ChristmasPageBackdrop } from '../components/common/ChristmasDecor';
 
 export const ContactPage: React.FC = () => {
   const waUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(siteConfig.contact.defaultWhatsAppMessage)}`;
@@ -29,15 +30,21 @@ export const ContactPage: React.FC = () => {
         ]}
       />
 
-      <div className="pt-32 pb-20 bg-grid-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pt-40 pb-20 bg-grid-pattern relative overflow-hidden">
+        <ChristmasPageBackdrop />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-400 bg-brand-500/10 border border-brand-500/20 px-3 py-1 rounded-full">
-              Let's Connect
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-gradient-to-r from-red-500/15 via-emerald-500/15 to-red-500/15 border border-emerald-400/35 px-4 py-1.5 rounded-full">
+              <HollyIcon className="w-4 h-4 -mt-0.5" />
+              <span>Season&apos;s Greetings • Let&apos;s Connect</span>
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-white mt-4 mb-6">
-              Start Your Project With BuilderBob
+              Start Your Project With{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-200 to-emerald-400">
+                BuilderBob
+              </span>
             </h1>
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
               Have questions about your project scope, timeline, or pricing? Fill out the consultation form below or connect instantly on WhatsApp.
