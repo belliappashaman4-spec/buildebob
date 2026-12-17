@@ -18,6 +18,7 @@ import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { DemoPreviewPage } from './pages/DemoPreviewPage';
+import { AdminPage } from './pages/AdminPage';
 import { ArrowLeft, Home } from 'lucide-react';
 
 // Scroll to top on route change helper
@@ -60,15 +61,16 @@ const NotFoundPage = () => (
 
 export const App: React.FC = () => {
   const location = useLocation();
-  const isDemoPreview = location.pathname.startsWith('/portfolio/');
+  const isStandaloneView =
+    location.pathname.startsWith('/portfolio/') || location.pathname.startsWith('/admin');
 
   return (
     <LeadModalProvider>
       <ScrollToTop />
       
-      {/* Hide standard navbar, footer & snowfall on dedicated demo simulator page */}
-      {!isDemoPreview && <ChristmasSnowfall />}
-      {!isDemoPreview && <Navbar />}
+      {/* Hide standard navbar, footer & snowfall on dedicated demo simulator and admin CRM pages */}
+      {!isStandaloneView && <ChristmasSnowfall />}
+      {!isStandaloneView && <Navbar />}
 
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -81,11 +83,12 @@ export const App: React.FC = () => {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
-      {!isDemoPreview && <Footer />}
-      {!isDemoPreview && <WhatsAppFloating />}
+      {!isStandaloneView && <Footer />}
+      {!isStandaloneView && <WhatsAppFloating />}
       <LeadModal />
     </LeadModalProvider>
   );

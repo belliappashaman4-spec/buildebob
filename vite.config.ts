@@ -6,7 +6,13 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    host: true
+    host: true,
+    allowedHosts: ['bob.nivixsa.com', '.nivixsa.com']
+  },
+  preview: {
+    port: 3000,
+    host: true,
+    allowedHosts: ['bob.nivixsa.com', '.nivixsa.com']
   },
   build: {
     rollupOptions: {

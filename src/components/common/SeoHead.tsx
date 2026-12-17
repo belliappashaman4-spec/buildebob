@@ -7,6 +7,7 @@ interface SeoHeadProps {
   description?: string;
   keywords?: string[];
   includeFaqSchema?: boolean;
+  noIndex?: boolean;
 }
 
 export const SeoHead: React.FC<SeoHeadProps> = ({
@@ -14,6 +15,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   description,
   keywords,
   includeFaqSchema = false,
+  noIndex = false,
 }) => {
   const location = useLocation();
 
@@ -41,6 +43,12 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
     // Standard meta
     setMetaTag('meta[name="description"]', 'name', 'description', metaDesc);
+    setMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     if (keywords && keywords.length > 0) {
       setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords.join(', '));
     }
@@ -127,7 +135,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       '@graph': graph,
     });
     document.head.appendChild(script);
-  }, [title, description, keywords, includeFaqSchema, location.pathname]);
+  }, [title, description, keywords, includeFaqSchema, noIndex, location.pathname]);
 
   return null;
 };
