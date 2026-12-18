@@ -41,6 +41,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
         display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
       },
       boxShadow: {
         'glow': '0 0 40px -10px rgba(37, 99, 235, 0.25)',

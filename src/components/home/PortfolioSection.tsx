@@ -3,8 +3,11 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, ArrowRight, CheckCircle2, Eye, Globe, MapPin } from 'lucide-react';
 import { siteConfig, LiveProject, DemoProject } from '../../config/site';
 import { ChristmasTreeIcon, SnowflakeMotif } from '../common/ChristmasDecor';
+import { useLivePortfolio } from '../../hooks/useLivePortfolio';
 
 export const PortfolioSection: React.FC = () => {
+  const liveProjects = useLivePortfolio(true);
+
   return (
     <section id="portfolio" className="py-24 bg-[#0B1120] relative overflow-hidden border-t border-emerald-500/20">
       <div className="absolute -top-32 -left-32 w-96 h-96 text-sky-200/10 pointer-events-none">
@@ -36,7 +39,7 @@ export const PortfolioSection: React.FC = () => {
 
         {/* Live Client Websites Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-          {siteConfig.liveProjects.map((project: LiveProject) => (
+          {liveProjects.map((project: LiveProject) => (
             <div
               key={project.id}
               className="bg-slate-900/80 border border-emerald-500/25 rounded-2xl overflow-hidden hover:border-emerald-400/50 transition-all flex flex-col justify-between group shadow-xl"

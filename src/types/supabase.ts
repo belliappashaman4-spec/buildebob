@@ -66,6 +66,129 @@ export type Database = {
         }
         Relationships: []
       }
+      portfolio_projects: {
+        Row: {
+          id: string
+          slug: string
+          name: string
+          domain: string
+          url: string
+          category: string
+          industry: string
+          location: string
+          tagline: string
+          description: string
+          highlights: string[]
+          deliverables: string[]
+          accent_color: string
+          status: string
+          featured: boolean
+          sort_order: number
+          seo_title: string | null
+          seo_description: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          slug: string
+          name: string
+          domain: string
+          url: string
+          category: string
+          industry: string
+          location?: string
+          tagline?: string
+          description?: string
+          highlights?: string[]
+          deliverables?: string[]
+          accent_color?: string
+          status?: string
+          featured?: boolean
+          sort_order?: number
+          seo_title?: string | null
+          seo_description?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          slug?: string
+          name?: string
+          domain?: string
+          url?: string
+          category?: string
+          industry?: string
+          location?: string
+          tagline?: string
+          description?: string
+          highlights?: string[]
+          deliverables?: string[]
+          accent_color?: string
+          status?: string
+          featured?: boolean
+          sort_order?: number
+          seo_title?: string | null
+          seo_description?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_cms: {
+        Row: {
+          key: string
+          section: string
+          data: Json
+          updated_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          key: string
+          section?: string
+          data?: Json
+          updated_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          key?: string
+          section?: string
+          data?: Json
+          updated_by?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      admin_audit_logs: {
+        Row: {
+          id: string
+          actor_email: string
+          action: string
+          entity_type: string
+          entity_id: string | null
+          details: Json
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          actor_email: string
+          action: string
+          entity_type: string
+          entity_id?: string | null
+          details?: Json
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          actor_email?: string
+          action?: string
+          entity_type?: string
+          entity_id?: string | null
+          details?: Json
+          created_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -12,8 +12,11 @@ import {
 } from 'lucide-react';
 import { FinalCta } from '../components/home/FinalCta';
 import { ChristmasTreeIcon, ChristmasPageBackdrop } from '../components/common/ChristmasDecor';
+import { useLivePortfolio } from '../hooks/useLivePortfolio';
 
 export const PortfolioPage: React.FC = () => {
+  const liveProjects = useLivePortfolio(false);
+
   return (
     <>
       <SeoHead
@@ -69,7 +72,7 @@ export const PortfolioPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {siteConfig.liveProjects.map((project: LiveProject) => (
+              {liveProjects.map((project: LiveProject) => (
                 <div
                   key={project.id}
                   className="bg-slate-900/75 border border-emerald-500/25 rounded-3xl overflow-hidden hover:border-emerald-400/50 transition-all flex flex-col justify-between group shadow-xl"
