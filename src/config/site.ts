@@ -23,6 +23,21 @@ export interface IndustryItem {
   accentColor: string;
 }
 
+export interface LiveProject {
+  id: string;
+  name: string;
+  domain: string;
+  url: string;
+  category: string;
+  industry: string;
+  location: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  deliverables: string[];
+  accentColor: string;
+}
+
 export interface DemoProject {
   id: string;
   slug: string;
@@ -418,6 +433,81 @@ export const siteConfig = {
       ]
     }
   ] as PricingTier[],
+
+  liveProjects: [
+    {
+      id: "live-luxevacare",
+      name: "LuxevaCare",
+      domain: "luxevacare.com",
+      url: "https://luxevacare.com",
+      category: "Interior Architecture & Smart Homes",
+      industry: "Interior Design & Turnkey Execution",
+      location: "Neotown, Hebbagodi, Bengaluru",
+      tagline: "Luxury Interior Design, Custom Millwork & Smart Home Turnkey Execution",
+      description: "A refined, conversion-focused website for LuxevaCare showcasing high-end residential and commercial interior architecture, custom modular kitchens, structural renovations, and smart home automation across Bengaluru and Delhi NCR.",
+      highlights: [
+        "Turnkey interior architecture, custom millwork, and smart home showcase",
+        "High-trust brand positioning with leadership & Experience Centre presence",
+        "Mobile-first consultation and site-visit enquiry capture"
+      ],
+      deliverables: ["Custom Website", "Lead Capture", "Local SEO"],
+      accentColor: "#F59E0B"
+    },
+    {
+      id: "live-detailmonk",
+      name: "Detail Monk",
+      domain: "detailmonk.in",
+      url: "https://detailmonk.in",
+      category: "Automotive Care & Detailing",
+      industry: "Car Wash & Detailing Studio",
+      location: "Electronic City Phase-1, Bengaluru",
+      tagline: "Premium Car Detailing, Ceramic Coating & Automotive Care Studio",
+      description: "A sleek, high-impact service website for Detail Monk in Electronic City showcasing foam washes, ceramic coatings, engine bay cleaning, interior detailing packages, and fast local booking.",
+      highlights: [
+        "Clear service breakdown for foam wash, ceramic coating, and deep interior care",
+        "Fast mobile experience built for local vehicle owners in Electronic City",
+        "Direct WhatsApp and call-to-book customer enquiry flow"
+      ],
+      deliverables: ["Business Website", "WhatsApp Booking", "Local SEO"],
+      accentColor: "#38BDF8"
+    },
+    {
+      id: "live-bbthealthcare",
+      name: "BBT Healthcare",
+      domain: "bbthealthcare.in",
+      url: "https://bbthealthcare.in",
+      category: "Multispeciality Clinic & Pharmacy",
+      industry: "Healthcare & Medical Center",
+      location: "Hebbagodi, Electronic City, Bengaluru",
+      tagline: "Multispeciality Outpatient Center, Diagnostics, Day-Care & BBT Pharma",
+      description: "A comprehensive healthcare web portal for BBT Healthcare featuring 10 specialist medical & surgical departments, their flagship Metabolic Disorders Clinic, in-house diagnostics & ECG, and BBT Pharma doorstep medicine delivery.",
+      highlights: [
+        "Structured clinical directory across 10 specialist outpatient & surgical departments",
+        "Dedicated Metabolic Disorders Clinic, day-care, and diagnostics presentation",
+        "Direct appointment booking and BBT Pharma local delivery discovery"
+      ],
+      deliverables: ["Healthcare Portal", "Appointment Flow", "Local SEO"],
+      accentColor: "#10B981"
+    },
+    {
+      id: "live-ammapastries",
+      name: "Amma Pastries Bengaluru",
+      domain: "ammapastriesblr.in",
+      url: "https://ammapastriesblr.in",
+      category: "Artisan Bakery & Confectionery",
+      industry: "Bakery, Cakes & Pastries",
+      location: "Bengaluru, Karnataka",
+      tagline: "Freshly Handcrafted Celebration Cakes, Gourmet Pastries & Bakery Treats",
+      description: "An appetizing, smartphone-first storefront website for Amma Pastries Bengaluru presenting handcrafted celebration cakes, gourmet pastries, cookies, and fresh oven snacks for quick local ordering.",
+      highlights: [
+        "Rich visual showcase for celebration cakes, gourmet pastries, and bakery snacks",
+        "Lightning-fast mobile browsing designed for quick local customer orders",
+        "Streamlined order enquiry and neighborhood search visibility"
+      ],
+      deliverables: ["Storefront Website", "Mobile-First UX", "Local Reach"],
+      accentColor: "#EC4899"
+    }
+  ] as LiveProject[],
 
   demoProjects: [
     {
