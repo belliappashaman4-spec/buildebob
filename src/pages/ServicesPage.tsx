@@ -147,8 +147,15 @@ export const ServicesPage: React.FC = () => {
                         </div>
 
                         <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                          <span className="text-slate-400">Baseline Pricing:</span>
-                          <span className="font-bold text-emerald-400 text-sm">{service.startingPrice || 'Custom Scope'}</span>
+                          <span className="text-slate-400">
+                            {service.offerBadge ? '🎄 Christmas Offer (50% OFF):' : 'Baseline Pricing:'}
+                          </span>
+                          <div className="flex items-baseline gap-2">
+                            {service.originalPrice && (
+                              <span className="text-xs text-slate-500 line-through">{service.originalPrice}</span>
+                            )}
+                            <span className="font-bold text-emerald-400 text-sm">{service.startingPrice || 'Custom Scope'}</span>
+                          </div>
                         </div>
                       </div>
                     </div>

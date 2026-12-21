@@ -11,9 +11,9 @@ interface LeadFormProps {
 }
 
 const BUDGET_OPTIONS = [
-  "₹44,999 (Lead Gen)",
-  "₹49,999 (Business Web)",
-  "₹70,099+ (AI Automation)",
+  "₹22,499 (Lead Gen • 50% Off)",
+  "₹24,999 (Business Web • 50% Off)",
+  "₹35,049 (AI Auto • 50% Off)",
   "Custom Scope",
   "Need Guidance"
 ];

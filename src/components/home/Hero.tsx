@@ -41,11 +41,11 @@ export const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-4xl mx-auto mb-12 lg:mb-16">
           {/* Festive Holiday & Positioning Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-950/90 via-slate-900/95 to-emerald-950/90 border border-emerald-400/35 text-slate-100 text-xs font-medium mb-6 shadow-lg shadow-red-950/20">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-950/90 via-slate-900/95 to-emerald-950/90 border border-amber-300/45 text-slate-100 text-xs font-semibold mb-6 shadow-lg shadow-red-950/25">
             <HollyIcon className="w-4 h-4 -mt-0.5" />
-            <span>Merry Christmas from Bengaluru&apos;s Digital Growth Partner</span>
+            <span>Merry Christmas Offer — Flat 50% OFF All Packages</span>
             <span className="text-slate-500">•</span>
-            <span className="text-amber-300 font-semibold">{siteConfig.tagline}</span>
+            <span className="text-amber-300 font-bold">{siteConfig.tagline}</span>
           </div>
 
           {/* Master Headline */}
@@ -68,16 +68,54 @@ export const Hero: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 shadow-xl shadow-red-600/25 border border-amber-300/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <ChristmasTreeIcon className="w-5 h-5 -mt-0.5" />
-              <span>Get Your Free Demo</span>
+              <span>Claim 50% Christmas Offer</span>
               <ArrowRight className="w-5 h-5 text-white/80" />
             </button>
 
             <Link
-              to="/services"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-slate-100 bg-slate-900/80 hover:bg-emerald-950/60 border border-emerald-500/30 hover:border-emerald-400/50 transition-all"
+              to="/pricing"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold text-slate-100 bg-slate-900/80 hover:bg-emerald-950/60 border border-emerald-500/35 hover:border-emerald-400/60 transition-all"
             >
-              <span>Explore Our Services</span>
+              <span>View 50% Off Pricing</span>
             </Link>
+          </div>
+
+          {/* Christmas 50% OFF 3-Card Spotlight Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-4xl mx-auto mb-10 text-left">
+            {siteConfig.pricingTiers.map((tier) => (
+              <button
+                key={tier.id}
+                type="button"
+                onClick={() =>
+                  openDemoModal({
+                    service: tier.name,
+                    packageTier: tier.name,
+                    budget: `${tier.price} (Christmas 50% OFF)`,
+                  })
+                }
+                className="group p-4 rounded-2xl bg-gradient-to-br from-slate-900/95 via-[#0d1715]/90 to-red-950/35 border border-emerald-500/30 hover:border-amber-300/60 transition-all shadow-lg hover:-translate-y-0.5"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-200 bg-red-600/30 border border-red-400/35 px-2 py-0.5 rounded-full">
+                    🎄 50% OFF
+                  </span>
+                  <span className="text-[11px] text-slate-400 line-through">
+                    {tier.originalPrice}
+                  </span>
+                </div>
+                <div className="text-xs font-bold text-white group-hover:text-amber-200 transition-colors truncate">
+                  {tier.name}
+                </div>
+                <div className="flex items-baseline justify-between mt-1">
+                  <span className="text-xl font-extrabold font-display text-emerald-300">
+                    {tier.price}
+                  </span>
+                  <span className="text-[10px] font-semibold text-amber-300 group-hover:translate-x-0.5 transition-transform">
+                    Claim →
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
 
           {/* Three Concise Benefit Labels */}

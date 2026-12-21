@@ -29,13 +29,14 @@ export const PricingPage: React.FC = () => {
   return (
     <>
       <SeoHead
-        title="Transparent Pricing & Packages (INR)"
-        description="Clear, upfront pricing packages for Indian local business websites, lead generation systems, and AI business automation. No hidden charges or surprise invoices."
+        title="Christmas Offer Pricing — Flat 50% OFF Packages (INR)"
+        description="Limited-time Christmas Sale: Flat 50% OFF on Business Website Development (₹24,999), Lead Generation Websites (₹22,499), and AI Business Automation (₹35,049)."
         keywords={[
           "affordable business website development India",
           "website pricing Bangalore",
           "small business website cost India",
-          "website development packages in INR"
+          "website development packages in INR",
+          "Christmas website offer Bangalore"
         ]}
       />
 
@@ -45,9 +46,10 @@ export const PricingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-gradient-to-r from-red-500/15 via-emerald-500/15 to-red-500/15 border border-emerald-400/35 px-4 py-1.5 rounded-full">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200 bg-gradient-to-r from-red-600/25 via-emerald-600/20 to-red-600/25 border border-amber-300/45 px-4 py-1.5 rounded-full">
               <HollyIcon className="w-4 h-4 -mt-0.5" />
-              <span>Transparent Investment in INR</span>
+              <span>🎄 Christmas Sale — Flat 50% OFF All Packages</span>
+              <HollyIcon className="w-4 h-4 -mt-0.5" />
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-white mt-4 mb-6">
               Clear Pricing.{' '}
@@ -79,9 +81,21 @@ export const PricingPage: React.FC = () => {
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
                     <th className="py-4 px-3">Feature / Capability</th>
-                    <th className="py-4 px-3 text-center">Business Website (₹49,999+)</th>
-                    <th className="py-4 px-3 text-center text-brand-400 font-bold">Lead Generation (₹44,999+)</th>
-                    <th className="py-4 px-3 text-center text-accent-400 font-bold">AI &amp; Automation (₹70,099+)</th>
+                    <th className="py-4 px-3 text-center">
+                      Business Website<br />
+                      <span className="line-through text-slate-500 mr-1">₹49,999</span>
+                      <span className="text-emerald-400 font-bold">₹24,999</span>
+                    </th>
+                    <th className="py-4 px-3 text-center text-amber-300 font-bold">
+                      Lead Generation<br />
+                      <span className="line-through text-slate-500 mr-1 font-normal">₹44,999</span>
+                      <span className="text-amber-200 font-bold">₹22,499</span>
+                    </th>
+                    <th className="py-4 px-3 text-center text-emerald-300 font-bold">
+                      AI &amp; Automation<br />
+                      <span className="line-through text-slate-500 mr-1 font-normal">₹70,099</span>
+                      <span className="text-emerald-400 font-bold">₹35,049</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60 text-slate-300">

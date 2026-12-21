@@ -30,15 +30,15 @@ export const LeadModal: React.FC = () => {
         </button>
 
         <div className="mb-6 relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 border border-red-400/30 text-red-200 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-amber-300/40 text-amber-200 text-xs font-bold mb-2">
             <HollyIcon className="w-4 h-4 -mt-0.5" />
-            <span>Season&apos;s Greetings • Get Your Free Website Demo &amp; Consultation</span>
+            <span>Merry Christmas Offer — Flat 50% OFF All Packages</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold font-display text-white">
-            Let&apos;s Build Something Great for Your Business.
+            Claim Your 50% OFF Christmas Deal &amp; Free Demo
           </h2>
           <p className="text-slate-400 text-xs sm:text-sm mt-1">
-            Share a few details below. We&apos;ll examine your requirement and propose the most effective website and lead structure.
+            Share a few details below. We&apos;ll examine your requirement and lock in our special 50% OFF holiday rate for your project.
           </p>
         </div>
 

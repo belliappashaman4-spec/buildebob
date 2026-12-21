@@ -105,8 +105,17 @@ export const ServicesSection: React.FC = () => {
 
                 <div className="pt-5 border-t border-slate-800/80 flex items-center justify-between gap-3">
                   <div className="text-xs">
-                    <span className="text-slate-500 block">Starting from</span>
-                    <span className="font-semibold text-white">{service.startingPrice || 'Flexible'}</span>
+                    {service.offerBadge ? (
+                      <span className="text-[10px] font-bold text-amber-300 block mb-0.5">{service.offerBadge}</span>
+                    ) : (
+                      <span className="text-slate-500 block">Starting from</span>
+                    )}
+                    <div className="flex items-baseline gap-1.5">
+                      {service.originalPrice && (
+                        <span className="text-xs text-slate-500 line-through">{service.originalPrice}</span>
+                      )}
+                      <span className="font-bold text-sm text-emerald-300">{service.startingPrice || 'Flexible'}</span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2">

@@ -10,6 +10,8 @@ export interface ServiceItem {
   iconName: string;
   badge?: string;
   startingPrice?: string;
+  originalPrice?: string;
+  offerBadge?: string;
 }
 
 export interface IndustryItem {
@@ -65,11 +67,13 @@ export interface DemoProject {
 export interface PricingTier {
   id: string;
   name: string;
+  originalPrice?: string;
   price: string;
   priceRaw: number;
   cadence: string;
   tagline: string;
   badge?: string;
+  offerBadge?: string;
   highlighted?: boolean;
   features: string[];
   turnaroundTime: string;
@@ -139,7 +143,9 @@ export const siteConfig = {
       fullDescription: "Your website is your 24/7 digital storefront. We create tailored, lightweight websites that load in under a second, look exceptional across every smartphone and desktop, and clearly guide visitors to take action.",
       iconName: "Globe",
       badge: "Core Foundation",
-      startingPrice: "₹49,999",
+      originalPrice: "₹49,999",
+      startingPrice: "₹24,999",
+      offerBadge: "🎄 Christmas Offer • 50% OFF",
       idealFor: "Local shops, service providers, interior designers, clinics, and professional practices looking for a dependable digital presence.",
       features: [
         "Modern, mobile-friendly responsive design",
@@ -164,7 +170,9 @@ export const siteConfig = {
       fullDescription: "Traffic is useless without conversions. Our lead-focused websites combine direct-response copywriting structures, frictionless multi-step or single-step enquiry forms, and instant click-to-WhatsApp triggers.",
       iconName: "Target",
       badge: "High Conversion",
-      startingPrice: "₹44,999",
+      originalPrice: "₹44,999",
+      startingPrice: "₹22,499",
+      offerBadge: "🎄 Christmas Offer • 50% OFF",
       idealFor: "Businesses running Google Ads, Meta Ads, local campaigns, or seeking maximum enquiry volume per visitor.",
       features: [
         "Conversion-focused landing page architecture",
@@ -189,7 +197,9 @@ export const siteConfig = {
       fullDescription: "Local customers evaluate 3 to 4 competitors simultaneously. The first business to respond almost always wins the job. We wire up lightweight AI and webhook automations that answer common questions, collect visitor intent, and notify you instantly.",
       iconName: "Bot",
       badge: "Smart Workflows",
-      startingPrice: "₹70,099",
+      originalPrice: "₹70,099",
+      startingPrice: "₹35,049",
+      offerBadge: "🎄 Christmas Offer • 50% OFF",
       idealFor: "Busy business owners who cannot answer WhatsApp or phone calls immediately during consultations or off-hours.",
       features: [
         "Automated enquiry acknowledgements on WhatsApp/Email",
@@ -370,10 +380,12 @@ export const siteConfig = {
     {
       id: "business-website",
       name: "Business Website Development",
-      price: "₹49,999",
-      priceRaw: 49999,
+      originalPrice: "₹49,999",
+      price: "₹24,999",
+      priceRaw: 24999,
       cadence: "onwards",
       tagline: "Modern, multi-page business website designed to showcase your offerings and build credibility.",
+      offerBadge: "🎄 Christmas Offer • 50% OFF",
       highlighted: false,
       turnaroundTime: "7 – 10 Working Days",
       revisions: "2 Revision Rounds included",
@@ -391,11 +403,13 @@ export const siteConfig = {
     {
       id: "lead-generation",
       name: "Lead Generation Website",
-      price: "₹44,999",
-      priceRaw: 44999,
+      originalPrice: "₹44,999",
+      price: "₹22,499",
+      priceRaw: 22499,
       cadence: "onwards",
       tagline: "High-converting landing page & lead capture system built to turn visitors into enquiries.",
-      badge: "Most Popular",
+      badge: "Most Popular • Christmas Special",
+      offerBadge: "🎄 Christmas Offer • 50% OFF",
       highlighted: true,
       turnaroundTime: "5 – 7 Working Days",
       revisions: "2 Revision Rounds included",
@@ -413,11 +427,13 @@ export const siteConfig = {
     {
       id: "ai-automation",
       name: "AI and Business Automation",
-      price: "₹70,099",
-      priceRaw: 70099,
+      originalPrice: "₹70,099",
+      price: "₹35,049",
+      priceRaw: 35049,
       cadence: "onwards",
       tagline: "Comprehensive digital growth system with website, AI enquiry automation, and smart lead routing.",
       badge: "Best Value for Growth",
+      offerBadge: "🎄 Christmas Offer • 50% OFF",
       highlighted: false,
       turnaroundTime: "12 – 18 Working Days",
       revisions: "2 Revision Rounds included",

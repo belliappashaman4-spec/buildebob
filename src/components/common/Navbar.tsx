@@ -50,14 +50,20 @@ export const Navbar: React.FC = () => {
     >
       {/* Festive Christmas Top Ribbon */}
       <div className="bg-gradient-to-r from-red-950 via-red-800 to-emerald-950 border-b border-amber-300/25 px-4 py-1.5 text-center">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium text-red-50">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium text-red-50 flex-wrap">
           <HollyIcon className="w-4 h-4 -mt-0.5 hidden sm:inline-block" />
           <span>
-            <strong className="text-amber-200 font-bold">Merry Christmas &amp; Happy Holidays!</strong>{' '}
+            <strong className="text-amber-200 font-bold">Merry Christmas Sale — Flat 50% OFF!</strong>{' '}
             <span className="hidden md:inline text-red-100/90">
-              Wishing you &amp; your business a joyful festive season from the BuilderBob team.
+              Websites from ₹22,499 &amp; AI Automation at ₹35,049 (Limited Holiday Offer).
             </span>
           </span>
+          <Link
+            to="/pricing"
+            className="ml-1 inline-flex items-center px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40 text-amber-200 hover:bg-amber-400/30 font-bold text-[10px] uppercase tracking-wider transition-colors"
+          >
+            View 50% Off →
+          </Link>
           <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
         </div>
       </div>
@@ -95,7 +101,7 @@ export const Navbar: React.FC = () => {
             className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 shadow-md shadow-red-600/25 border border-amber-300/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
-            <span>Get Your Free Demo</span>
+            <span>Claim 50% Off</span>
             <ArrowRight className="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>

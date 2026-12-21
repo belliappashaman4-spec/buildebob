@@ -20,18 +20,19 @@ export const PricingSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-200 bg-gradient-to-r from-red-500/15 via-emerald-500/15 to-red-500/15 border border-emerald-400/35 px-4 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200 bg-gradient-to-r from-red-600/25 via-emerald-600/20 to-red-600/25 border border-amber-300/45 px-4 py-1.5 rounded-full shadow-lg shadow-red-950/20">
             <HollyIcon className="w-4 h-4 -mt-0.5" />
-            <span>Transparent Pricing in INR</span>
+            <span>Limited-Time Christmas Offer — Flat 50% OFF</span>
+            <HollyIcon className="w-4 h-4 -mt-0.5" />
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-3 mb-4">
-            Honest Investment for{' '}
+          <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mt-4 mb-4">
+            Festive Christmas Pricing for{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
               Meaningful Growth.
             </span>
           </h2>
           <p className="text-slate-400 text-base leading-relaxed">
-            No hidden clauses or surprise invoices. Our configurable packages give you clear visibility on investment and turnaround timelines.
+            Celebrate this holiday season by upgrading your business online at <strong className="text-amber-200">50% OFF</strong> our regular rates. No hidden clauses or surprise invoices.
           </p>
         </div>
 
@@ -61,6 +62,11 @@ export const PricingSection: React.FC = () => {
 
                 <div>
                   <div className="mb-4">
+                    {tier.offerBadge && (
+                      <span className="inline-block text-[11px] font-bold text-amber-200 bg-red-600/25 border border-red-400/40 px-2.5 py-0.5 rounded-md mb-2.5">
+                        {tier.offerBadge}
+                      </span>
+                    )}
                     <h3 className="text-xl font-bold font-display text-white">
                       {tier.name}
                     </h3>
@@ -70,12 +76,22 @@ export const PricingSection: React.FC = () => {
                   </div>
 
                   <div className="py-4 border-y border-slate-800 mb-6">
+                    {tier.originalPrice && (
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="text-sm font-medium text-slate-500 line-through">
+                          Regular: {tier.originalPrice}
+                        </span>
+                        <span className="text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded">
+                          Save 50%
+                        </span>
+                      </div>
+                    )}
                     <div className="flex items-baseline gap-2">
                       <span className="text-4xl font-extrabold font-display text-white">
                         {tier.price}
                       </span>
-                      <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-                        {tier.cadence}
+                      <span className="text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                        Christmas Offer ({tier.cadence})
                       </span>
                     </div>
                     <div className="flex items-center gap-4 text-[11px] text-slate-400 mt-2">
@@ -99,14 +115,14 @@ export const PricingSection: React.FC = () => {
 
                 <div className="pt-4 border-t border-slate-800/80">
                   <button
-                    onClick={() => openDemoModal({ packageTier: tier.name, budget: tier.price })}
+                    onClick={() => openDemoModal({ service: tier.name, packageTier: tier.name, budget: `${tier.price} (Christmas 50% OFF)` })}
                     className={`w-full py-3.5 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 ${
                       isFeatured
                         ? 'bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 text-white shadow-lg shadow-red-600/25'
-                        : 'bg-slate-800 hover:bg-slate-700 text-white'
+                        : 'bg-emerald-600/90 hover:bg-emerald-500 text-white shadow-md'
                     }`}
                   >
-                    <span>Request Custom Quote</span>
+                    <span>Claim 50% Christmas Offer</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <p className="text-[11px] text-slate-500 text-center mt-2.5">

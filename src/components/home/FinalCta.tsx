@@ -16,21 +16,21 @@ export const FinalCta: React.FC = () => {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/15 border border-red-400/35 text-red-100 text-xs font-bold uppercase tracking-wider mb-6 shadow-lg shadow-red-950/20">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/20 border border-amber-300/45 text-amber-200 text-xs font-bold uppercase tracking-wider mb-6 shadow-lg shadow-red-950/20">
           <HollyIcon className="w-4 h-4 -mt-0.5" />
-          <span>Season&apos;s Greetings • Start the New Year Stronger</span>
+          <span>Merry Christmas Sale • Flat 50% OFF All Packages</span>
           <HollyIcon className="w-4 h-4 -mt-0.5" />
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight mb-6">
           This Christmas, Gift Your Business a{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-200 to-emerald-400">
-            Modern Online Presence
+            Website at 50% OFF
           </span>
         </h2>
 
         <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-          Let&apos;s build a fast, modern digital presence with WhatsApp enquiry capture and smart automations tailored to your local market.
+          Celebrate the holiday season with a fast, modern website, WhatsApp enquiry capture, and smart AI automations — now at half price for a limited Christmas window.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -39,7 +39,7 @@ export const FinalCta: React.FC = () => {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:via-rose-500 hover:to-emerald-500 shadow-xl shadow-red-600/25 border border-amber-300/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <ChristmasTreeIcon className="w-5 h-5 -mt-0.5" />
-            <span>Get Your Free Demo</span>
+            <span>Claim 50% Christmas Offer</span>
             <ArrowRight className="w-5 h-5 text-white/80" />
           </button>
 
