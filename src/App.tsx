@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { LeadModalProvider } from './context/LeadModalContext';
 import { Navbar } from './components/common/Navbar';
@@ -21,11 +21,18 @@ import { DemoPreviewPage } from './pages/DemoPreviewPage';
 import { AdminPage } from './pages/AdminPage';
 import { ArrowLeft, Home } from 'lucide-react';
 
-// Scroll to top on route change helper
+// Scroll to top & track SPA PageView with Meta Pixel on route change
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+    } else if (!pathname.startsWith('/admin') && typeof window.fbq === 'function') {
+      window.fbq('track', 'PageView');
+    }
+
     if (hash) {
       const element = document.getElementById(hash.substring(1));
       if (element) {

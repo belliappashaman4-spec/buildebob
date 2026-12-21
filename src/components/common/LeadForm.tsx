@@ -169,6 +169,15 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
     console.info('[BuilderBob Lead Captured -> Supabase]', { reference: generatedRef, result });
 
+    // Fire Meta Pixel Lead conversion event
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', {
+        content_name: formData.servicesInterested.join(', ') || 'Website Consultation',
+        content_category: formData.businessType,
+        currency: 'INR',
+      });
+    }
+
     setIsSubmitting(false);
     setIsSuccess(true);
     setLeadRef(generatedRef);
