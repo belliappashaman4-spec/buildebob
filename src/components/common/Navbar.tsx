@@ -25,6 +25,18 @@ export const Navbar: React.FC = () => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
+  // Prevent background scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
@@ -41,13 +53,16 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-[#090D16]/95 backdrop-blur-md border-b border-emerald-500/25 shadow-xl shadow-red-950/20' 
-          : 'bg-[#090D16]/75 backdrop-blur-md border-b border-white/10'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isMobileMenuOpen
+            ? 'bg-[#090D16] border-b border-emerald-500/30 shadow-2xl'
+            : isScrolled
+              ? 'bg-[#090D16]/95 backdrop-blur-md border-b border-emerald-500/25 shadow-xl shadow-red-950/20'
+              : 'bg-[#090D16]/85 backdrop-blur-md border-b border-white/10'
+        }`}
+      >
       {/* Festive Christmas Top Ribbon */}
       <div className="bg-gradient-to-r from-red-950 via-red-800 to-emerald-950 border-b border-amber-300/25 px-4 py-1.5 text-center">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-[11px] sm:text-xs font-medium text-red-50 flex-wrap">
@@ -112,11 +127,11 @@ export const Navbar: React.FC = () => {
             onClick={() => openDemoModal()}
             className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-red-600 to-emerald-600 hover:from-red-500 hover:to-emerald-500"
           >
-            Free Demo
+            50% Off
           </button>
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-slate-300 hover:text-white rounded-lg focus:outline-none hover:bg-slate-800"
+            className="p-2 text-white bg-slate-900/90 border border-slate-700/80 hover:bg-slate-800 rounded-lg focus:outline-none"
             aria-label="Toggle navigation menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -126,11 +141,11 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Hanging Christmas Fairy Lights */}
-      <ChristmasFairyLights />
+      {!isMobileMenuOpen && <ChristmasFairyLights />}
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu (Solid opaque panel directly below navbar — never overlaps or merges with page content) */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[116px] bg-[#090D16]/98 border-b border-emerald-500/25 backdrop-blur-xl shadow-2xl p-6 transition-all animate-fadeIn">
+        <div className="lg:hidden w-full bg-[#090D16] border-t border-slate-800 shadow-2xl max-h-[calc(100vh-110px)] overflow-y-auto px-5 py-6">
           <nav className="flex flex-col gap-2">
             {navLinks.map(link => {
               const active = isActive(link.path);
@@ -139,10 +154,10 @@ export const Navbar: React.FC = () => {
                   key={link.name}
                   to={link.path}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                  className={`px-4 py-3.5 rounded-xl text-base font-semibold transition-colors ${
                     active
-                      ? 'bg-red-600/20 text-red-200 border border-red-500/30'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'bg-red-600/25 text-white border border-red-400/50'
+                      : 'bg-slate-900/80 text-slate-100 hover:text-white hover:bg-slate-800 border border-slate-800/80'
                   }`}
                 >
                   {link.name}
@@ -151,16 +166,16 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          <div className="mt-6 pt-6 border-t border-slate-800 flex flex-col gap-3">
+          <div className="mt-6 pt-5 border-t border-slate-800 flex flex-col gap-3">
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 openDemoModal();
               }}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 shadow-lg shadow-red-600/30"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 shadow-lg shadow-red-600/30 border border-amber-300/25"
             >
               <ChristmasTreeIcon className="w-4 h-4 -mt-0.5" />
-              <span>Get Your Free Demo</span>
+              <span>Claim 50% Christmas Offer</span>
             </button>
             <p className="text-center text-xs text-slate-400">
               🎄 Merry Christmas • Bengaluru, Karnataka • {siteConfig.tagline}
@@ -168,6 +183,16 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       )}
-    </header>
+      </header>
+
+      {/* Dark backdrop scrim behind open mobile menu */}
+      {isMobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+    </>
   );
 };
